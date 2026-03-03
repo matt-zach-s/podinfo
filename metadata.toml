@@ -1,0 +1,4 @@
+# metadata
+version = "v2"
+description = "Podinfo Helm chart for Kubernetes"
+display_name = "podinfo"

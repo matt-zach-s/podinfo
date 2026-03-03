@@ -1,0 +1,195 @@
+# Nuon values override for podinfo
+# Full chart values with Nuon template variables applied in-place.
+# Docs: https://docs.nuon.co/configuration-files
+
+replicaCount: 1
+logLevel: info
+host: null
+backend: null
+backends: []
+image:
+  repository: ghcr.io/stefanprodan/podinfo
+  tag: 6.10.2
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+ui:
+  color: "#34577c"
+  message: ""
+  logo: ""
+faults:
+  delay: false
+  error: false
+  unhealthy: false
+  unready: false
+  testFail: false
+  testTimeout: false
+service:
+  enabled: true
+  annotations: {}
+  additionalLabels: {}
+  type: ClusterIP
+  metricsPort: 9797
+  httpPort: 9898
+  externalPort: 9898
+  grpcPort: 9999
+  grpcService: podinfo
+  nodePort: 31198
+  hostPort: null
+  trafficDistribution: ""
+  externalTrafficPolicy: ""
+h2c:
+  enabled: false
+config:
+  path: ""
+  name: ""
+extraArgs: []
+extraEnvs: []
+tls:
+  enabled: false
+  secretName: null
+  certPath: /data/cert
+  port: 9899
+  hostPort: null
+certificate:
+  create: false
+  issuerRef:
+    kind: ClusterIssuer
+    name: self-signed
+  dnsNames:
+    - podinfo
+hooks:
+  preInstall:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+  postInstall:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+  preDelete:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+  postDelete:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+  preUpgrade:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+  postUpgrade:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+  preRollback:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+  postRollback:
+    job:
+      enabled: false
+      hookDeletePolicy: hook-succeeded,hook-failed
+      ttlSecondsAfterFinished: null
+      sleepSeconds: null
+      exitCode: 0
+hpa:
+  enabled: false
+  maxReplicas: 10
+  cpu: null
+  memory: null
+  requests: null
+cache: ""
+redis:
+  enabled: false
+  repository: docker.io/redis
+  tag: 8.6.1
+  imagePullSecrets: []
+serviceAccount:
+  enabled: false
+  name: null
+  imagePullSecrets: []
+securityContext: {}
+podSecurityContext: {}
+ingress:
+  enabled: true
+  className: ""
+  additionalLabels: {}
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: "{{ .nuon.inputs.inputs.subdomain }}.{{ .nuon.install.sandbox.outputs.nuon_dns.public_domain.name }}"
+  hosts:
+    - host: "{{ .nuon.inputs.inputs.subdomain }}.{{ .nuon.install.sandbox.outputs.nuon_dns.public_domain.name }}"
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+httpRoute:
+  enabled: false
+  additionalLabels: {}
+  annotations: {}
+  parentRefs:
+    - name: gateway
+      sectionName: http
+  hostnames:
+    - podinfo.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+serviceMonitor:
+  enabled: false
+  interval: 15s
+  additionalLabels: {}
+resources:
+  limits: null
+  requests:
+    cpu: 1m
+    memory: 16Mi
+nodeSelector: {}
+tolerations: []
+affinity: {}
+podAnnotations: {}
+topologySpreadConstraints: []
+podDisruptionBudget: {}
+probes:
+  readiness:
+    initialDelaySeconds: 1
+    timeoutSeconds: 5
+    failureThreshold: 3
+    successThreshold: 1
+    periodSeconds: 10
+  liveness:
+    initialDelaySeconds: 1
+    timeoutSeconds: 5
+    failureThreshold: 3
+    successThreshold: 1
+    periodSeconds: 10
+  startup:
+    enable: false
+    initialDelaySeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 20
+    successThreshold: 1
+    periodSeconds: 10

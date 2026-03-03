@@ -1,0 +1,15 @@
+# helm
+name = "podinfo"
+type = "helm_chart"
+chart_name = "podinfo"
+namespace = "podinfo"
+storage_driver = "configmap"
+# dependencies = []
+
+[public_repo]
+repo = "matt-zach-s/podinfo"
+directory = "components/chart/podinfo"
+branch = "main"
+
+[[values_file]]
+contents = "./values/podinfo/values.yaml"

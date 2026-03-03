@@ -1,0 +1,16 @@
+# sandbox
+name = "eks"
+terraform_version = "1.11.3"
+
+[public_repo]
+repo = "nuonco/aws-eks-sandbox"
+branch = "main"
+directory = "."
+
+[vars]
+enable_nuon_dns = "true"
+
+# Override maintenance ClusterRole to allow reading secrets
+# (required by Helm charts that use common.secrets.lookup)
+[[var_file]]
+contents = "./sandbox.tfvars"
